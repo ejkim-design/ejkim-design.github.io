@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171512">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<title>Euijeong Kim — Softgoods, Textile &amp; Physical Prototyping</title>
+<meta name="description" content="Euijeong Kim — softgoods, textile and physical prototyping designer based in the Bay Area. MA Fashion Design, Royal College of Art; BA Textile Art &amp; Fashion Design, Hongik University.">
+<style>
+@font-face{font-family:Cousine;font-style:normal;font-weight:400;font-display:swap;src:url("https://fonts.gstatic.com/s/cousine/v31/d6lIkaiiRdih4SpP_SQvzA.woff2") format("woff2")}
+@font-face{font-family:Cousine;font-style:normal;font-weight:700;font-display:swap;src:url("https://fonts.gstatic.com/s/cousine/v31/d6lNkaiiRdih4SpP9Z8K2TnM0g.woff2") format("woff2")}
+@font-face{font-family:Cousine;font-style:normal;font-weight:400;font-display:swap;src:url("https://fonts.gstatic.com/s/cousine/v31/d6lKkaiiRdih4SpP_SEfzh7p.woff2") format("woff2")}
+@font-face{font-family:Cousine;font-style:normal;font-weight:700;font-display:swap;src:url("https://fonts.gstatic.com/s/cousine/v31/d6lPkaiiRdih4SpP_SEXdTv80Phh.woff2") format("woff2")}
+:root{--bg:#faf9f6;--ink:#1a1a18;--muted:#5f5c54;--faint:#6e6a60;--line:#ddd7c9;--panel:#f0ece2;--accent:#1a4f9c;
+--display:Cousine,monospace;--fs:12px;
+--serif:Cousine,monospace;
+--sans:Cousine,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;text-transform:uppercase;letter-spacing:.01em;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs);line-height:1.2;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal;overflow-wrap:break-word}
+p{text-wrap:pretty}h1,h2,h3,.title{text-wrap:balance}
+main{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 96px}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0 12px;border-bottom:3px double var(--ink);font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--muted)}
+.topbar .name{font-family:var(--display);font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);padding:10px 0}
+.topbar nav{display:flex;gap:28px}
+.topbar nav a{padding:12px 0}
+header{padding:clamp(64px,11vw,120px) 0 clamp(48px,7vw,80px);max-width:760px}
+h1{font-family:var(--display);font-weight:400;font-size:var(--fs);line-height:1.2;margin:0;letter-spacing:.01em}
+.identity{font-size:var(--fs);line-height:1.2;color:var(--muted);margin:36px 0 0;max-width:620px}
+.identity::first-line{font-family:var(--serif);font-style:normal;font-size:var(--fs);line-height:1.2;color:var(--ink)}
+.edu{font-size:var(--fs);line-height:1.2;letter-spacing:.01em;text-transform:uppercase;color:var(--faint);margin:32px 0 0}
+.work-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;border-top:1px solid var(--ink);padding-top:16px}
+.work-head h2{font-family:var(--display);font-style:normal;font-size:var(--fs);line-height:1.2;font-weight:400;margin:0;padding:8px 0}
+.filters{display:flex;gap:24px}
+.filters button{appearance:none;background:none;border:0;padding:12px 0;cursor:pointer;font:inherit;font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--faint);transition:color .25s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,7vw,88px) clamp(24px,4vw,56px);margin-top:clamp(40px,6vw,64px);transition:opacity .25s}
+.projects.switching{opacity:0}
+.project[hidden]{display:none}
+.project:nth-child(even){margin-top:clamp(0px,5vw,72px)}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.media{display:flex;aspect-ratio:4/5;overflow:hidden;background:var(--panel)}
+.media img{width:100%;max-width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s ease}
+.card:hover .media img,.card:focus-visible .media img{opacity:.92}
+.placeholder{align-items:center;justify-content:center}
+.ph-label{font-size:var(--fs);letter-spacing:.01em;text-transform:uppercase;color:var(--faint)}
+.title{display:block;font-family:var(--display);font-size:var(--fs);line-height:1.2;letter-spacing:.01em;min-height:2.6em;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);transition:color .25s}
+.card:hover .title,.card:focus-visible .title{color:var(--accent)}
+.meta{display:block;font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.meta .dot,.meta .year{color:var(--faint)}
+.about{border-top:1px dashed var(--faint);margin-top:clamp(88px,12vw,144px);padding-top:48px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px 56px;align-items:start}
+.about h2{font-family:var(--display);font-style:normal;font-size:var(--fs);line-height:1.2;font-weight:400;margin:0}
+.about p{font-size:var(--fs);line-height:1.2;margin:0 0 24px;max-width:640px}
+.about>div>p:first-of-type{font-family:var(--serif);font-size:var(--fs);line-height:1.2;color:var(--ink)}
+.skills{font-size:var(--fs);line-height:1.2;letter-spacing:.01em;color:var(--muted);margin:0;max-width:640px}
+footer{border-top:3px double var(--ink);margin-top:96px;padding:28px 0 8px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:baseline;font-size:var(--fs);line-height:1.2;letter-spacing:.01em;color:var(--muted)}
+dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:min(880px,94vw);width:100%;max-height:92vh;overflow:auto;padding:clamp(28px,6vw,64px)}
+dialog::backdrop{background:rgba(27,27,24,.45)}
+.close{position:sticky;top:0;float:right;z-index:2;display:inline-flex;align-items:baseline;gap:10px;appearance:none;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--muted);font:inherit;font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;padding:14px 2px 10px;margin:-14px -2px 8px 24px;cursor:pointer;transition:color .25s,border-color .25s}
+.close .x{font-family:var(--serif);font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;color:var(--faint);transition:color .25s,transform .25s}
+.close:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.close:hover .x{color:var(--accent);transform:rotate(90deg)}
+.close:active{color:var(--accent)}
+.d-meta{font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--faint);margin:0;padding-top:6px}
+dialog h3{font-family:var(--display);font-weight:400;font-size:var(--fs);line-height:1.2;letter-spacing:.01em;margin:16px 0 40px;clear:both}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5}
+.gallery img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.gallery-ph{grid-column:1/-1;aspect-ratio:16/9}
+.d-body p{font-size:var(--fs);line-height:1.2;margin:0 0 24px;max-width:640px}
+.d-body p:first-of-type{font-family:var(--serif);font-size:var(--fs);line-height:1.2}
+dialog h4{font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--faint);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.small{font-size:var(--fs);line-height:1.2;letter-spacing:.01em;color:var(--muted);margin:0;max-width:640px}
+.reveal{opacity:0;transition:opacity .6s ease}
+.reveal.in{opacity:1}
+
+.viewtoggle{display:flex;gap:18px}
+.viewtoggle button{appearance:none;background:none;border:0;padding:12px 0;cursor:pointer;font:inherit;font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--faint);transition:color .25s}
+.viewtoggle button:hover{color:var(--ink)}
+.viewtoggle button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
+.projects.list{grid-template-columns:1fr;gap:40px}
+.projects.list .project{margin-top:0}
+.projects.list .card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 32px;align-items:start}
+.projects.list .media{grid-row:1/3;aspect-ratio:4/5}
+.projects.list .title{border-top:0;margin-top:0;padding-top:8px;min-height:0}
+@media(max-width:640px){.projects.list .card{grid-template-columns:120px minmax(0,1fr)}}
+.meta .num{font-family:var(--display);font-style:normal;font-size:var(--fs);font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--accent)}
+.ext{font-size:var(--fs);line-height:1.2;margin:24px 0 0}
+.ext a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.prevnext{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:48px;padding-top:12px;font-family:var(--serif);font-style:normal;font-size:var(--fs);line-height:1.2;letter-spacing:.01em;color:var(--muted)}
+.prevnext a{padding:12px 0}
+.prevnext a:last-child{text-align:right}
+.portrait{width:min(320px,100%);height:auto;display:block;margin:8px 0 40px}
+.about-h{font-size:var(--fs);line-height:1.2;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:var(--faint);margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:809px){:root{--fs:13px}}
+@media(max-width:640px){.projects{grid-template-columns:1fr;gap:56px}
+.title{min-height:0}
+.project:nth-child(even){margin-top:0}
+.about{grid-template-columns:1fr;gap:16px}
+.gallery{grid-template-columns:1fr}
+.topbar nav{gap:18px}
+.work-head{flex-wrap:wrap}
+.filters{gap:18px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
+.reveal{opacity:1}}
+
+/* Apple design layer (emilkowalski/skills apple-design, WWDC fluid interfaces)
+   blended with the existing anti-slop direction: warm off-white, thin rules,
+   text lists, no cards/pills/rainbow/emoji. Light touch only. */
+:root{
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+--serif:ui-serif,"New York",Georgia,serif;
+--spring:cubic-bezier(.32,.72,0,1);
+--material:color-mix(in srgb,var(--bg) 72%,transparent);
+}
+body{text-transform:none;letter-spacing:0;font-size:16px;line-height:1.5}
+main{max-width:1120px;padding:0 clamp(20px,5vw,56px) 120px}
+/* Translucent chrome: content scrolls under, hairline scroll edge */
+.topbar{position:sticky;top:0;z-index:10;align-items:center;
+background:var(--material);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+border-bottom:1px solid var(--line);padding:6px 0;font-size:14px;letter-spacing:0;text-transform:none}
+.topbar .name{font-size:16px;font-weight:600;letter-spacing:-.01em;text-transform:none;padding:12px 0}
+.topbar nav a{padding:12px 0;min-height:44px;display:inline-flex;align-items:center}
+/* Large title hierarchy: weight + size + leading as a set, tracking tightens as type grows */
+header{padding:clamp(72px,12vw,128px) 0 clamp(56px,8vw,88px);max-width:820px}
+h1{font-size:clamp(40px,6.5vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.022em}
+.identity{font-size:clamp(19px,2.4vw,24px);line-height:1.38;letter-spacing:-.012em;color:var(--muted);margin-top:28px;max-width:680px}
+.identity::first-line{font-family:var(--sans);font-size:inherit;line-height:inherit;color:var(--ink);font-weight:600}
+.edu{font-size:14px;line-height:1.65;letter-spacing:0;text-transform:none;color:var(--faint);margin-top:36px}
+.work-head{border-top:1px solid var(--line);padding-top:8px;align-items:center}
+.work-head h2{font-size:28px;font-weight:700;letter-spacing:-.018em;line-height:1.15;padding:12px 0}
+.filters{gap:22px}.viewtoggle{gap:16px}
+.filters button,.viewtoggle button{font-size:15px;letter-spacing:0;text-transform:none;min-height:44px;padding:10px 0;
+transition:color .2s var(--spring),transform .1s ease-out}
+.filters button:active,.viewtoggle button:active,.topbar nav a:active{transform:scale(.97)}
+.filters button[aria-pressed="true"],.viewtoggle button[aria-pressed="true"]{font-weight:600}
+/* Content defers to the work: larger images, quiet captions */
+.projects{gap:clamp(64px,8vw,96px) clamp(28px,4vw,48px);margin-top:clamp(40px,6vw,64px);transition:opacity .18s var(--spring)}
+.media{border-radius:14px}
+.media img{transition:transform .45s var(--spring),opacity .3s ease}
+.card{transition:transform .12s ease-out}
+.card:active{transform:scale(.985)}
+.card:hover .media img,.card:focus-visible .media img{opacity:1;transform:scale(1.02)}
+.title{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.014em;min-height:0;margin-top:18px;padding-top:0;border-top:0}
+.meta{font-size:14px;line-height:1.45;letter-spacing:0;text-transform:none;margin-top:6px}
+.meta .num{font-size:14px;font-weight:600;letter-spacing:0}
+.ph-label{font-size:14px;letter-spacing:0;text-transform:none}
+.about{border-top:1px solid var(--line);margin-top:clamp(96px,12vw,144px);padding-top:56px}
+.about h2{font-size:28px;font-weight:700;letter-spacing:-.018em;line-height:1.15}
+.about p{font-size:17px;line-height:1.6;margin-bottom:20px;max-width:640px}
+.about>div>p:first-of-type{font-family:var(--sans);font-size:19px;line-height:1.5;font-weight:500;letter-spacing:-.01em}
+.skills{font-size:15px;line-height:1.65;letter-spacing:0}
+.about-h{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:44px 0 10px;padding-top:18px}
+.portrait{border-radius:14px}
+footer{border-top:1px solid var(--line);margin-top:112px;padding:24px 0 8px;font-size:14px;letter-spacing:0}
+footer a{padding:10px 0;display:inline-block}
+/* Detail sheet materializes: dim scrim + blur, surface scales in on a spring curve */
+dialog{border:0;border-radius:20px;background:var(--bg);max-width:min(920px,94vw);
+padding:clamp(28px,6vw,64px);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+dialog[open]{animation:sheet-in .38s var(--spring)}
+dialog::backdrop{background:rgba(20,18,14,.42);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+@keyframes sheet-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.close{background:var(--material);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
+border:1px solid var(--line);border-radius:999px;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;
+padding:10px 16px;margin:-6px -6px 8px 24px;min-height:44px;align-items:center;
+transition:color .2s var(--spring),transform .1s ease-out}
+.close .x{font-family:var(--sans);font-size:16px;line-height:1;letter-spacing:0}
+.close:hover{border-color:var(--faint)}
+.close:hover .x{transform:none}
+.close:active{transform:scale(.97)}
+.d-meta{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500;padding-top:10px}
+dialog h3{font-size:clamp(28px,4.5vw,40px);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:10px 0 36px}
+.gallery{gap:14px;margin-bottom:40px}
+.gallery img{border-radius:12px}
+.d-body p{font-size:17px;line-height:1.62;margin-bottom:20px;max-width:640px}
+.d-body p:first-of-type{font-family:var(--sans);font-size:19px;line-height:1.52;font-weight:500;letter-spacing:-.01em}
+dialog h4{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:44px 0 10px;padding-top:18px}
+.small{font-size:15px;line-height:1.65;letter-spacing:0}
+.ext{font-size:15px}
+.prevnext{font-family:var(--sans);font-size:15px;line-height:1.4;letter-spacing:0;padding-top:8px}
+.prevnext a{padding:12px 0;min-height:44px;display:inline-flex;align-items:center;transition:transform .1s ease-out}
+.prevnext a:active{transform:scale(.97)}
+.projects.list{gap:48px}
+.projects.list .title{padding-top:4px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--spring),transform .55s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:809px){:root{--fs:16px}}
+@media(max-width:640px){
+h1{font-size:40px}
+.work-head h2,.about h2{font-size:24px}
+.title{font-size:18px}
+.projects{gap:64px}
+.topbar nav{gap:16px}
+dialog{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none}
+dialog[open]{animation:none}
+.card:hover .media img,.card:focus-visible .media img{transform:none}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+.topbar,.close{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* v2 layer (emilkowalski/skills: emil-design-eng, improve-animations,
+   gestures, mobile-native) — light touch on top of the apple-design v1.
+   Motion tokens per skill tables; hover gated to fine pointers so touch
+   never sticks; press feedback on pointer-down via :active. */
+:root{
+--ease-out:cubic-bezier(.23,1,.32,1);
+--ease-in-out:cubic-bezier(.77,0,.175,1);
+--ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+main{padding-left:max(clamp(20px,5vw,56px),env(safe-area-inset-left,0px));
+padding-right:max(clamp(20px,5vw,56px),env(safe-area-inset-right,0px));
+padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.topbar{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+button,a{touch-action:manipulation}
+button,.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.card img{-webkit-user-drag:none}
+/* Press feedback: 100-160ms strong ease-out, subtle scale (emil-design-eng) */
+.card{transition:transform .16s var(--ease-out)}
+.filters button,.viewtoggle button,.topbar nav a,.prevnext a,.close{
+transition:color .18s var(--ease-out),border-color .18s var(--ease-out),transform .16s var(--ease-out)}
+/* Hover is mouse-only: reset v1 ungated hovers, re-enable for fine pointers */
+a:hover{color:inherit;text-decoration:none}
+.filters button:not([aria-pressed="true"]):hover,.viewtoggle button:not([aria-pressed="true"]):hover{color:var(--faint)}
+.ext a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.card:focus-visible .media img{transform:scale(1.015)}
+.card:focus-visible .title{color:var(--accent)}
+.card:hover .media img{opacity:1;transform:none}
+.card:hover .title{color:inherit}
+.close:hover{border-color:var(--line)}
+@media(hover:hover) and (pointer:fine){
+a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.filters button:hover,.viewtoggle button:hover{color:var(--ink)}
+.media img{transition:transform .35s var(--ease-out),opacity .25s ease}
+.card:hover .media img,.card:focus-visible .media img{opacity:1;transform:scale(1.015)}
+.card:hover .title,.card:focus-visible .title{color:var(--accent)}
+.close:hover{border-color:var(--faint)}
+}
+/* Filter crossfade: on-screen state change, ease-in-out, under 300ms */
+.projects{transition:opacity .18s var(--ease-in-out)}
+/* Reveal: gentler travel, strong ease-out; stagger set in JS per batch */
+.reveal{transform:translateY(10px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+/* Sheet: dynamic viewport height, safe-area bottom, no scroll chaining.
+   Enter keeps the drawer curve; exit is the same path, faster. */
+dialog{max-height:92vh;max-height:92dvh;overscroll-behavior:contain;
+padding-bottom:calc(clamp(28px,6vw,64px) + env(safe-area-inset-bottom,0px))}
+dialog[open]{animation:sheet-in .38s var(--ease-drawer)}
+dialog.closing{animation:sheet-out .2s var(--ease-out) forwards}
+@keyframes sheet-out{to{opacity:0;transform:translateY(14px) scale(.99)}}
+/* While a swipe-down drag tracks the finger 1:1, no transition may trail it */
+dialog.dragging{animation:none;transition:none}
+dialog.snapback{transition:transform .32s var(--ease-drawer),opacity .32s var(--ease-drawer)}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none;transition:none}
+dialog[open],dialog.closing{animation:none}
+.card,.filters button,.viewtoggle button,.topbar nav a,.prevnext a,.close{transition:none}
+.card:active,.filters button:active,.viewtoggle button:active,
+.topbar nav a:active,.prevnext a:active,.close:active{transform:none}
+}
+
+/* Fashion-editorial layer (Dec 27 2026, Euijeong feedback: too clean,
+   needs style/design elements). References decomposed, not copied:
+   - Editorial fashion portfolios (e.g. Laura Monin style analysis,
+     stylr.dev): one display serif carries identity, tiny grotesque/mono
+     labels as scaffolding, asymmetric scatter over generous negative
+     space, sharp corners, hierarchy by scale not decoration.
+   - Oversized-type editorial direction: bimodal type scale (huge display
+     vs micro-labels), hairline rules, ticker strip of names.
+   - RCA/CMF textile portfolios (e.g. mingyuliudesign.com): numbered
+     sections "02 — Textile", material/process language up front.
+   Kept from apple v2: motion tokens, press feedback, hover gating,
+   sheet gestures, safe areas, reduced-motion. No rainbow/emoji/pills. */
+:root{
+--fashion-serif:"Playfair Display",ui-serif,"New York",Georgia,serif;
+--mono:Cousine,ui-monospace,monospace;
+}
+::selection{background:var(--ink);color:var(--bg)}
+/* Masthead */
+.topbar .name{font-family:var(--fashion-serif);font-weight:500;font-size:19px;letter-spacing:.01em}
+.topbar nav a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+header{max-width:none;padding-top:clamp(56px,9vw,104px)}
+.kicker{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+border-top:3px double var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin:0 0 clamp(36px,6vw,64px)}
+h1{font-family:var(--fashion-serif);font-weight:500;text-transform:uppercase;
+font-size:clamp(52px,11.5vw,138px);line-height:.98;letter-spacing:.005em}
+h1 em{font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.identity{font-size:clamp(18px,2.2vw,22px);max-width:600px;margin-top:36px}
+.identity::first-line{font-family:var(--fashion-serif);font-style:italic;font-weight:500;font-size:1.18em;color:var(--ink)}
+.edu{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:2;color:var(--faint)}
+/* Ticker of project names — the one signature strip */
+.marquee{overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+padding:10px 0;margin:0 0 clamp(48px,7vw,80px);white-space:nowrap}
+.marquee-track{display:inline-block;animation:marquee 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--fashion-serif);font-style:italic;font-size:17px;padding-right:14px}
+.marquee i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--faint);padding-right:14px;vertical-align:2px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* Section head: serif italic + archive count, mono controls */
+.work-head{border-top:0;padding-top:0;align-items:end}
+.work-head h2{font-family:var(--fashion-serif);font-style:italic;font-weight:500;
+font-size:clamp(36px,5vw,54px);line-height:1;letter-spacing:0;padding:0}
+.work-head h2 .count{font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--faint);vertical-align:super}
+.filters button,.viewtoggle button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.filters button[aria-pressed="true"],.viewtoggle button[aria-pressed="true"]{text-decoration-color:var(--ink)}
+/* Asymmetric editorial grid: varied spans + crops, order untouched */
+.projects{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;
+gap:clamp(72px,9vw,120px) clamp(24px,4vw,52px)}
+.project:nth-child(1){grid-column:1/8}
+.project:nth-child(2){grid-column:8/13;margin-top:clamp(64px,10vw,150px)}
+.project:nth-child(3){grid-column:2/7}
+.project:nth-child(4){grid-column:7/13;margin-top:clamp(48px,7vw,110px)}
+.project:nth-child(5){grid-column:1/7}
+.project:nth-child(6){grid-column:7/13;margin-top:clamp(64px,10vw,150px)}
+.project:nth-child(7){grid-column:3/11}
+.project:nth-child(1) .media{aspect-ratio:4/5}
+.project:nth-child(2) .media{aspect-ratio:3/4}
+.project:nth-child(3) .media{aspect-ratio:1/1}
+.project:nth-child(4) .media{aspect-ratio:4/3}
+.project:nth-child(5) .media{aspect-ratio:4/5}
+.project:nth-child(6) .media{aspect-ratio:3/4}
+.project:nth-child(7) .media{aspect-ratio:16/10}
+.media,.gallery img,.portrait{border-radius:2px}
+.media img{filter:saturate(.88)}
+@media(hover:hover) and (pointer:fine){
+.card:hover .media img,.card:focus-visible .media img{filter:saturate(1.05)}
+.card:hover .title,.card:focus-visible .title{color:inherit;font-style:italic}
+}
+/* Oversized outlined index numeral overlapping the photograph */
+.card{position:relative}
+.meta .num{position:absolute;top:-.42em;right:-.08em;z-index:2;pointer-events:none;
+font-family:var(--fashion-serif);font-style:italic;font-weight:500;
+font-size:clamp(76px,9vw,128px);line-height:1;letter-spacing:0;
+color:transparent;-webkit-text-stroke:1px var(--ink);opacity:.5}
+.title{font-family:var(--fashion-serif);font-weight:500;text-transform:uppercase;
+font-size:clamp(24px,3vw,34px);line-height:1.12;letter-spacing:.01em;
+border-top:1px solid var(--ink);padding-top:16px;margin-top:22px}
+.meta{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.meta .dot,.meta .year{color:var(--faint)}
+/* List view: same voice, calmer geometry */
+.projects.list{grid-template-columns:1fr;gap:56px}
+.projects.list .project{grid-column:auto;margin-top:0}
+.projects.list .media{aspect-ratio:4/5}
+.projects.list .meta .num{font-size:54px;top:-.3em;right:auto;left:196px}
+.projects.list .title{border-top:0;padding-top:6px;margin-top:0}
+/* About: editorial drop cap + serif head */
+.about{border-top:3px double var(--ink)}
+.about h2{font-family:var(--fashion-serif);font-style:italic;font-weight:500;font-size:clamp(36px,5vw,54px);line-height:1}
+.about>div>p:first-of-type{font-size:18px;font-weight:400}
+.about>div>p:first-of-type::first-letter{font-family:var(--fashion-serif);font-weight:500;
+font-size:3.4em;line-height:.82;float:left;padding:6px 14px 0 0}
+.about-h{font-family:var(--mono);font-size:11px;letter-spacing:.16em}
+.skills{font-size:15px}
+/* Detail sheet: magazine spread, sharp corners */
+dialog{border-radius:4px}
+.close{border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.d-meta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+dialog h3{font-family:var(--fashion-serif);font-weight:500;text-transform:uppercase;
+font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:.005em}
+.d-body p:first-of-type{font-family:var(--fashion-serif);font-style:italic;font-weight:500;font-size:21px;line-height:1.5}
+dialog h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em}
+.prevnext{font-family:var(--fashion-serif);font-style:italic;font-size:18px;border-top:1px solid var(--ink)}
+footer{border-top:3px double var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* Rotated archive label on the page edge (wide screens only) */
+.side-label{display:none}
+@media(min-width:1240px){
+.side-label{display:block;position:fixed;right:18px;top:50%;transform:translateY(-50%) rotate(180deg);
+writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+text-transform:uppercase;color:var(--faint);z-index:5;pointer-events:none}
+}
+@media(max-width:860px){
+.projects{grid-template-columns:1fr;gap:72px}
+.project:nth-child(n){grid-column:auto;margin-top:0}
+.project:nth-child(even) .card{width:88%;margin-left:auto}
+.project:nth-child(odd) .card{width:94%}
+.projects.list .card{width:100%;margin-left:0}
+.projects.list .meta .num{left:104px;font-size:44px}
+.meta .num{font-size:72px}
+h1{font-size:clamp(46px,14vw,72px)}
+}
+@media(prefers-reduced-motion:reduce){
+.marquee-track{animation:none}
+}
+</style></head><body><div class="side-label" aria-hidden="true">Euijeong Kim — Selected Work 01–07</div>
+<main>
+<div class="topbar"><a class="name" href="#top">Euijeong Kim</a>
+<nav aria-label="Site"><a href="#work">Work</a><a href="#about">About</a><a href="mailto:euijeongkim17@gmail.com">Email</a><a href="https://www.linkedin.com/in/euijeong-kim-41464224b">LinkedIn</a></nav></div>
+<header id="top"><p class="kicker"><span>Portfolio</span><span>Textile · Softgoods · Objects</span><span>Bay Area — Seoul — London</span></p>
+<h1>Euijeong <em>Kim</em></h1>
+<p class="identity">Designer &amp; Maker — softgoods, textile &amp; physical prototyping, Bay Area.<br>
+I start by making physical samples, then refine material, construction and form by hand.</p>
+<p class="edu">Royal College of Art — MA Fashion Design, London (2021–2023)<br>Hongik University — BA Textile Art &amp; Fashion Design, Seoul (2015–2020)<br>NABA — Fashion Design Exchange, Milan (2018–2019)</p></header>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>MAKE AN OBJECT NOT A GARMENT</span><i>—</i><span>HOLY MOUNTAIN</span><i>—</i><span>PERFUME</span><i>—</i><span>CHAPTER 4. CALIFORNIA</span><i>—</i><span>PUSSY RIOT</span><i>—</i><span>TRANSFORMING</span><i>—</i><span>KEY</span><i>—</i><span>MAKE AN OBJECT NOT A GARMENT</span><i>—</i><span>HOLY MOUNTAIN</span><i>—</i><span>PERFUME</span><i>—</i><span>CHAPTER 4. CALIFORNIA</span><i>—</i><span>PUSSY RIOT</span><i>—</i><span>TRANSFORMING</span><i>—</i><span>KEY</span><i>—</i></div></div>
+
+<div class="work-head" id="work"><h2>Selected work <span class="count">(07)</span></h2>
+<div class="filters" role="group" aria-label="Category">
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="fashion" aria-pressed="false">Fashion</button>
+<button type="button" data-filter="object" aria-pressed="false">Object</button>
+<button type="button" data-filter="art" aria-pressed="false">Art</button></div>
+<div class="viewtoggle" role="group" aria-label="View">
+<button type="button" data-view="grid" aria-pressed="true">Grid</button>
+<button type="button" data-view="list" aria-pressed="false">List</button></div></div>
+<section class="projects" id="projects" aria-label="Selected work">
+    <article class="project" id="project-beyond-cut-and-sew" data-slug="beyond-cut-and-sew" data-category="object fashion">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/TRQV7tlCBlZkkqBW318maLko.jpg?width=1296&height=1406" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"></span>
+        <span class="title">MAKE AN OBJECT NOT A GARMENT</span>
+        <span class="meta"><span class="num">1</span> · Wearable Object / Fashion</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Wearable Object / Fashion</p>
+        <h3>MAKE AN OBJECT NOT A GARMENT</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/yKPDHyE50UfwGrEz60JOu4DbCM.jpg?width=1728&height=1079" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/gaLsNIgWFELs1RoG4tvu6OQUhIc.jpg?width=1729&height=1079" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/8daTb5uZMya9dJQwbPoKrp69EQ.jpg?width=1950&height=1020" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/MYXM6Gc1MVhDBaGwdTVdELax6Rg.jpg?width=1950&height=1018" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/L9gMpdzeH9NuC8E5THnPezwUkQY.jpg?width=1950&height=1018" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/JtVRNRq9uoWCqxysY9r5MbeaAA.jpg?width=1950&height=1021" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/mtq5ErFygFdDpvj7XzOsN9Oqa8.jpg?width=1950&height=1021" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/dSpqcF9Px9x1u6ZqEUjauauhk4.jpg?width=1950&height=959" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/qhY5nMlKPVopQcUmWh1ma44bbsQ.png?width=1776&height=1189" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/VdiunbUvsRWdqw4KIn8i8ecf4.jpg?width=1950&height=1020" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/CCWliDKz2qlifGrgwDasYupy0.jpg?width=1950&height=1021" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"><img src="https://framerusercontent.com/images/B9QCzqNLWkO3rA0TBlpOmoPXQBk.jpg?width=1950&height=1079" alt="MAKE AN OBJECT NOT A GARMENT" loading="lazy"></div>
+        <div class="d-body"><p>A problem-solving approach to rethinking conventional garment construction, exploring how clothing could be produced through a simplified, object-like manufacturing process rather than traditional cutting and sewing.</p><p>The project combined digital draping, 3D modeling, and physical prototyping to develop moulds for CNC fabrication. Flat patterns and physical mock-ups were created to validate the digital forms and establish dimensions for mould development. I designed the 3D mould geometry and refined the digital files based on feedback from workshop technicians to meet fabrication requirements.</p><p>Custom UV-printed EVA foam was then vacuum-formed into three-dimensional components and assembled using an experimental bonding method to create a wearable structure.</p></div>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · Digital Draping · 3D Modeling · Pattern Development · Physical Prototyping · Dimensional Validation · CNC Mould Development · Technical File Preparation · UV Printing · EVA Foam Vacuum Forming · Bonding &amp; Assembly</p>
+        
+      <nav class="prevnext" aria-label="More projects"><a href="#project-key" data-open="key">‹ Previous — KEY</a><a href="#project-holy-mountain" data-open="holy-mountain">Next — HOLY MOUNTAIN ›</a></nav>
+      </template>
+    </article>
+    <article class="project" id="project-holy-mountain" data-slug="holy-mountain" data-category="fashion object">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/sYO2IWg3LSGuYPdnBzD4mMovL4.jpg?width=1755&height=1837" alt="HOLY MOUNTAIN" loading="lazy"></span>
+        <span class="title">HOLY MOUNTAIN</span>
+        <span class="meta"><span class="num">2</span> · Fashion / Textile</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Fashion / Textile</p>
+        <h3>HOLY MOUNTAIN</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/S4E3rfkrJXfIqF81VNQU9PQ06YI.jpg?width=1950&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/MEuJLdicxca3gDZ61d1tWMtCdg.png?width=1950&height=907" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/NhGUZk2AlDnEc9CBfjQXdS9zdw.jpg?width=1939&height=1009" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/TmwsK92pxNnpGJYMo9e1K1Mm6dg.png?width=2688&height=1894" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/g8VUICPrPGLEpmghy6LbbzkrXFo.jpg?width=1950&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/bdZrS4ng5G58Z5jUxYzg8XohIjI.jpg?width=1661&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/1UEMVB114MQ79o9PQ9UyuRar3xM.jpg?width=1670&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/qXlX6uptQbsEqi0jTde2z7P8kU.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/LmHQteJ83Mk4dSYyHtOkZmSvdVQ.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/e6GlGyPSUsL2YpBG3bUQOfBsuU.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/hJ1K1OHr9LR5X6Zt1yc6OxuTWfg.png?width=1660&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/Kwg6uJVqPZ7Y4UYzS8dIURs7uIY.jpg?width=1653&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/w1Bx4kDfXECJnOK5kH12UVMNDTU.jpg?width=1652&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/qZNpkwCbkhq5IsXAdlTe8DReGo.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/mIM4VUinoVqrQ1xlJ4J0pCIxRss.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/B4f0VcLhB9C199X6oA7ZJs6D4.jpg?width=1660&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/EorTmmylx0hWWg2ja3vYY7sjVT0.jpg?width=1658&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/x86eV7ZjdHbkN2f49IMoJNxZcrM.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/qBzzUpYOF6bBIIeBzux1RhFLKxQ.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/22voE4A1LPuxe9i906M52j3m6g0.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/txwTkPRnnZ8jpxWC94JZFN1uB38.jpg?width=1659&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/WggzbC4UU0c4EzoULug6OSgJl8.jpg?width=1950&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/XiAqZjcqm2RnE1k9UDoRiTPpcg.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/TiqIa3HdNKac5tKNfAiWKC3tQL4.png?width=1659&height=948" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/v8LsdNvhth36H00GgQou8Kko.jpg?width=1950&height=944" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/hcB060DLqRc6brDPon19ujBDU.jpg?width=1665&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/UYRxT46d1t3LpZJafimNXkQnZ4.jpg?width=1663&height=1079" alt="HOLY MOUNTAIN" loading="lazy"><img src="https://framerusercontent.com/images/fL12S1olKflRtAez1XzsirhU.jpg?width=1668&height=1079" alt="HOLY MOUNTAIN" loading="lazy"></div>
+        <div class="d-body"><p>Inspired by Alejandro Jodorowsky’s The Holy Mountain, this collection explores surreal interpretations of the female body through exaggerated silhouettes and experimental textiles. The design process translated cinematic references into ZBrush studies, original textile and print development, and iterative garment prototyping. Bead knitting, latex manipulation, and padded constructions were combined to create sculptural, body-altering garments.</p></div>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · ZBrush Modeling · Textile &amp; Print Development · Bead Knitting · Latex Manipulation · Pattern Development · Toile Making · Iterative Prototyping · Garment Construction</p>
+        
+      <nav class="prevnext" aria-label="More projects"><a href="#project-beyond-cut-and-sew" data-open="beyond-cut-and-sew">‹ Previous — MAKE AN OBJECT NOT A GARMENT</a><a href="#project-perfume" data-open="perfume">Next — PERFUME ›</a></nav>
+      </template>
+    </article>
+    <article class="project" id="project-perfume" data-slug="perfume" data-category="art object fashion">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/8umzi4UbbS92Z2cWPktQ7upd7ew.jpg?width=3435&height=3642" alt="PERFUME" loading="lazy"></span>
+        <span class="title">PERFUME</span>
+        <span class="meta"><span class="num">3</span> · Wearable Object</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Wearable Object</p>
+        <h3>PERFUME</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/cfOw7fKX0yn9ScmxCvcotpsbW7E.jpg?width=1950&height=1079" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/7hQyI70oOlmK9Cg8oiVW1PCIXxs.jpg?width=2048&height=963" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/dBXWa2VfhwuU7YV8YkcCbYbJK0A.jpg?width=2048&height=936" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/Epefm7FJ1LyK3xKkYOJ04z19mOg.gif?width=800&height=450" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/pVDxX6zbOQpPpf4tX2uUbGPvA.gif?width=800&height=450" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/8WI6UNfzCbzaWGgs2v4fFQmBMbM.png?width=2622&height=1206" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/fBC7Rrq6v6c2gdYaBPyQ8I27OY.png?width=2622&height=1206" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/V3gFLQahHxPX23VkDFdiO4ua3XQ.png?width=2622&height=1206" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/uIERSMkBmw8655sFO3ezgu21whY.jpg?width=1536&height=2048" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/H2rqBx7oBas1SN0R0uBCRKWCQY.jpg?width=2048&height=903" alt="PERFUME" loading="lazy"><img src="https://framerusercontent.com/images/zpjlXT3b1tUp1RZt7OOpLbWiJY.jpg?width=4032&height=1981" alt="PERFUME" loading="lazy"></div>
+        <div class="d-body"><p>An exploration of translating personal memories and identity into tangible, wearable forms. Beginning with perfume as a sensory connection to memory, the project developed through research, silhouette studies, and material experimentation. Combining a 3D-printed perfume vessel, sculptural metal structures, hair, and sheer textiles, the final piece creates a wearable composition that connects the body, scent, and personal experience.</p></div>
+        <p class="ext"><a href="https://youtu.be/oHOKfvZpoCw" target="_blank" rel="noopener">Visit site ↗</a></p>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · Design Research · 3D Modeling &amp; Printing · Material Experimentation · Metal Fabrication · Wearable Object Construction · Prototyping</p>
+        
+      <nav class="prevnext" aria-label="More projects"><a href="#project-holy-mountain" data-open="holy-mountain">‹ Previous — HOLY MOUNTAIN</a><a href="#project-chapter-4california" data-open="chapter-4california">Next — CHAPTER 4. CALIFORNIA ›</a></nav>
+      </template>
+    </article>
+    <article class="project" id="project-chapter-4california" data-slug="chapter-4california" data-category="art object fashion">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/Lud0MTVJJCQbb0CDYXQVGml1ldM.jpg?width=896&height=896" alt="CHAPTER 4. CALIFORNIA" loading="lazy"></span>
+        <span class="title">CHAPTER 4. CALIFORNIA</span>
+        <span class="meta"><span class="num">4</span> · Art / Wearable Object</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Art / Wearable Object</p>
+        <h3>CHAPTER 4. CALIFORNIA</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/Z4zmxkRbEKCb42TKqgmUC09d1A.jpg?width=1950&height=1079" alt="CHAPTER 4. CALIFORNIA" loading="lazy"><img src="https://framerusercontent.com/images/ZqKm0ViiKWBsaqtyOLhLPNa79Y.jpg?width=1950&height=1079" alt="CHAPTER 4. CALIFORNIA" loading="lazy"><img src="https://framerusercontent.com/images/1YEXUKtvyauu39gPXYrq1IX43U.jpg?width=1950&height=1079" alt="CHAPTER 4. CALIFORNIA" loading="lazy"><img src="https://framerusercontent.com/images/yew71kS97UHL8XmqKoJnbe5Bs.jpg?width=1950&height=1079" alt="CHAPTER 4. CALIFORNIA" loading="lazy"><img src="https://framerusercontent.com/images/OOEobVttacomSHNJkbr9QH4ppWE.jpg?width=1555&height=1079" alt="CHAPTER 4. CALIFORNIA" loading="lazy"></div>
+        <div class="d-body"><p>Chapter 4: California is a multidisciplinary body of work that transforms personal observations and experiences of living in California into a collection of wearable, sculptural, and domestic objects. Combining digital experimentation with hands-on making, the project explores themes of adaptation, mobility, intimacy, and temporary belonging. The final outcomes blur the boundaries between body, furniture, and installation, proposing objects that function as emotional and spatial translations of lived experience.</p></div>
+        <p class="ext"><a href="https://2023.rca.ac.uk/students/euijeong-kim/" target="_blank" rel="noopener">View more project details on the RCA website ↗</a></p>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · Object &amp; Wearable Design · 3D Modeling · Material Experimentation · Metal Fabrication · Prototyping · Modular Assembly · Physical Computing · Installation · Digital Animation</p>
+        
+      <nav class="prevnext" aria-label="More projects"><a href="#project-perfume" data-open="perfume">‹ Previous — PERFUME</a><a href="#project-pussyriot" data-open="pussyriot">Next — PUSSY RIOT ›</a></nav>
+      </template>
+    </article>
+    <article class="project" id="project-pussyriot" data-slug="pussyriot" data-category="fashion">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/OjYSciOg5xz9gd9O6wD4HLz1YQ.jpg?width=1205&height=1431" alt="PUSSY RIOT" loading="lazy"></span>
+        <span class="title">PUSSY RIOT</span>
+        <span class="meta"><span class="num">5</span> · Fashion / Textile</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Fashion / Textile</p>
+        <h3>PUSSY RIOT</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/xDYOE0TXyrE7A7EvFexgrj52X3U.jpg?width=1746&height=1079" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/suFX0gVLdeqfczLiXLCPh68Fm2s.jpeg?width=1191&height=842" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/5z7yarNZJc7IMFVa5To6wsPeXjA.jpg?width=1660&height=1079" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/zDtJCeHY09Mwy7MedNAQNr2m114.png?width=1659&height=948" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/2VpqYj6mrS1L6dnca652vG6YblQ.png?width=1659&height=948" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/2O80CAizrEnjX2Y1N5m2yC1tWI.png?width=1660&height=948" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/ukCwgkDFRu5xSPK19JBG8BVrfA.png?width=1659&height=948" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/bcC91Uzz0Eb5GUXbKpB5Y50WSk.jpg?width=1780&height=964" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/CwuWZEJd27hOJa1Za3epiqDrtU.jpg?width=1950&height=1079" alt="PUSSY RIOT" loading="lazy"><img src="https://framerusercontent.com/images/9tTHNE7DiCIB8dH7sWGtuQDpeFQ.jpg?width=1661&height=1079" alt="PUSSY RIOT" loading="lazy"></div>
+        <div class="d-body"><p>A fashion collection exploring feminism, bodily expression, and visual resistance. Drawing on Pussy Riot, 1960s futurist fashion, and orchid imagery, the project translates cultural references into sculptural silhouettes and original textile designs. Velvet devoré, embroidery, quilting, and print development were explored through material experimentation, pattern making, and garment prototyping.</p></div>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · Textile &amp; Print Development · Velvet Devoré · Embroidery · Quilting · Screen Printing · Pattern Making · Prototyping · Garment Construction</p>
+        <h4>Recognition</h4><p class="small">MAPS Magazine — Fashion Editorial Feature, 2021 · Excellent Graduation Work Award — Hongik University, 2019</p>
+      <nav class="prevnext" aria-label="More projects"><a href="#project-chapter-4california" data-open="chapter-4california">‹ Previous — CHAPTER 4. CALIFORNIA</a><a href="#project-transforming" data-open="transforming">Next — TRANSFORMING ›</a></nav>
+      </template>
+    </article>
+    <article class="project" id="project-transforming" data-slug="transforming" data-category="fashion">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/85wllHiDEDjE6Ztb7MB0OZjT9w.jpg?width=1231&height=1271" alt="TRANSFORMING" loading="lazy"></span>
+        <span class="title">TRANSFORMING</span>
+        <span class="meta"><span class="num">6</span> · Fashion / Textile</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Fashion / Textile</p>
+        <h3>TRANSFORMING</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/zIGIaolI7t6R1yeR1clc8AoucU.jpg?width=1950&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/zqeah7SgoGunuXevXqeFRY5L8.jpg?width=1804&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/TgkYKtj73Wuzb1kdbNQ9XdmHVJk.jpg?width=1629&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/LZgSXtSbtwakwmEwYQCWd0D4.jpg?width=1562&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/RXDUurkC7Y65b4Wtm7p7hKsK0TA.jpg?width=1552&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/uUlN41lsZZ8bu7d7n2GGCmMeLFE.jpg?width=1552&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/tJahevuSSqQ7PEy2jrdIXOm6So.jpg?width=1553&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/ub4mgjAwWyZx4QZyiHH5d7ycCY.jpg?width=1950&height=956" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/RbzaSyGvjU5Z1lxOyW9th2KFA.jpg?width=1950&height=985" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/UE6kkkv0haSqZOIs5UNsHtd2EiQ.jpg?width=1622&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/S1AD84fEy3LNAcR31eZo43u6om4.jpg?width=1610&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/dAC9K48Bjh7qct4cSRoT5gR6T0.jpg?width=1950&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/JJ0Jl6FFF6UCB12aXWn9IkDKLQ.jpg?width=1622&height=1079" alt="TRANSFORMING" loading="lazy"><img src="https://framerusercontent.com/images/mR8VLOTzDg5cKrj5HhNJfxOSV4.jpg?width=1950&height=1079" alt="TRANSFORMING" loading="lazy"></div>
+        <div class="d-body"><p>Exploring transformation as an expression of empowerment, this collection draws on Sailor Moon and historical womenswear silhouettes. Original textile prints and embroidery were developed alongside geometric toile studies and movement-based fittings. Through draping and repeated prototyping, these experiments evolved into sculptural sleeves, pleated structures, and fluid garments.</p></div>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · Textile &amp; Print Development · Embroidery · Digital Textile Printing · Draping · Pattern Making · Prototyping · Garment Construction</p>
+        <h4>Recognition</h4><p class="small">Creative Project Grant — Seoul City Start-up Support Center, 2019 · Entrepreneurship Competition Award — Hongik University, 2019</p>
+      <nav class="prevnext" aria-label="More projects"><a href="#project-pussyriot" data-open="pussyriot">‹ Previous — PUSSY RIOT</a><a href="#project-key" data-open="key">Next — KEY ›</a></nav>
+      </template>
+    </article>
+    <article class="project" id="project-key" data-slug="key" data-category="art object">
+      <button type="button" class="card" aria-haspopup="dialog">
+        <span class="media"><img src="https://framerusercontent.com/images/5CtJDJwQmjYthG4WiMSE5rHjTI.png?width=1866&height=2144" alt="KEY" loading="lazy"></span>
+        <span class="title">KEY</span>
+        <span class="meta"><span class="num">7</span> · Wearable Object / Textile</span>
+      </button>
+      <template class="detail-tpl">
+        <p class="d-meta">Wearable Object / Textile</p>
+        <h3>KEY</h3>
+        <div class="gallery"><img src="https://framerusercontent.com/images/ZrDulNJ9tsXtZ26St2KvzqLNL0s.png?width=1866&height=2582" alt="KEY" loading="lazy"><img src="https://framerusercontent.com/images/eZK2x6ooYHxZqv8cq8vOIR3QK8.png?width=3820&height=2136" alt="KEY" loading="lazy"><img src="https://framerusercontent.com/images/wKL9mmFK2REZGLV0pmic9d5p40k.jpg?width=3024&height=4032" alt="KEY" loading="lazy"><img src="https://framerusercontent.com/images/yCXfQpm0wd2HqpKrW2myNyHyIs.jpg?width=3024&height=4032" alt="KEY" loading="lazy"><img src="https://framerusercontent.com/images/nUTOiO0fG5TzddzMh34wLZkCF2Y.jpg?width=2899&height=4032" alt="KEY" loading="lazy"><img src="https://framerusercontent.com/images/fbsm6vE4E00MGkMe1myALZHZ4J8.jpg?width=3024&height=4032" alt="KEY" loading="lazy"><img src="https://framerusercontent.com/images/WcvMB2GiGAmlNs0vBmbRFiNY.jpg?width=3024&height=4032" alt="KEY" loading="lazy"></div>
+        <div class="d-body"><p>KEY explores the relationship between the human body and objects through textiles, movement, and sound.</p><p>Inspired by the form and sound of keys, the project began with material experiments exploring how objects could become extensions of the body. Using lightweight fabrics, fine fibers, and wire, I developed hand-worn textile structures through sketching, material testing, and physical prototyping.</p><p>The design gradually evolved into a kinetic object, combining textile construction with wire-based structures. Originally conceived as a wearable glove, the final prototype took the form of a standalone interactive object.</p><p>An Arduino-based system was developed to connect sensor input with movement and sound. I designed the circuit, wrote the code, and created a digital sound sequence based on key sounds, allowing the object to respond to a nearby hand.</p></div>
+        <h4>Role &amp; process</h4><p class="small">Concept Development · Wearable &amp; Object Design · Textile Experimentation · Material Manipulation · Wire Construction · Physical Prototyping · Arduino Programming · Circuit Design · Sensor-Based Interaction · Sound Development · Kinetic Assembly</p>
+        
+      <nav class="prevnext" aria-label="More projects"><a href="#project-transforming" data-open="transforming">‹ Previous — TRANSFORMING</a><a href="#project-beyond-cut-and-sew" data-open="beyond-cut-and-sew">Next — MAKE AN OBJECT NOT A GARMENT ›</a></nav>
+      </template>
+    </article>
+</section>
+<section class="about" id="about"><h2>About</h2><div>
+<p>Multidisciplinary designer and hands-on maker working across fashion, textiles, and objects. My practice combines pattern making, sewing, material experimentation, and physical prototyping, with a focus on translating ideas into tangible forms through thoughtful construction and iterative problem-solving.</p>
+<p>I’m a multidisciplinary designer and hands-on maker with a background in fashion and textile design. My work focuses on material exploration, pattern development, construction, and physical prototyping. I enjoy the process of transforming ideas into tangible objects through hands-on experimentation, technical problem-solving, and iterative making.</p>
+<img class="portrait" src="https://framerusercontent.com/images/HEQv67JumMmfD8Zr4kxzAhMms.jpg?width=2139&height=2985" alt="Euijeong Kim" loading="lazy">
+<h3 class="about-h">Expertise</h3>
+<p class="skills">Pattern Making · Sewing &amp; Construction · Prototyping &amp; Fabrication · Material Development · Draping &amp; Soft Structures · Fashion &amp; Object Design</p>
+<h3 class="about-h">Education</h3>
+<p class="skills">Royal College of Art — MA Fashion Design, London, UK (2021–2023)<br>Hongik University — BA Textile Art &amp; Fashion Design, Seoul, South Korea (2015–2020)<br>NABA — Fashion Design Exchange, Milan, Italy (2018–2019)</p>
+<h3 class="about-h">Selected highlights</h3>
+<p class="skills">MAPS Magazine — Fashion Editorial Feature, January 2021<br>Anne Tyrell Design Award Scholarship — Shortlisted, RCA, 2021<br>Excellent Graduation Work Award — Hongik University, 2019<br>Creative Project Grant — Seoul City Start-up Support Center, 2019<br>Entrepreneurship Competition Award — Hongik University, 2019</p>
+</div></section>
+<footer><span>© Euijeong Kim · Bay Area</span>
+<span><a href="mailto:euijeongkim17@gmail.com">euijeongkim17@gmail.com</a> · <a href="https://www.linkedin.com/in/euijeong-kim-41464224b">LinkedIn</a></span></footer>
+</main>
+<dialog id="detail" aria-label="Project detail"><button type="button" class="close" id="close" aria-label="Close project detail"><span>Close</span><span class="x" aria-hidden="true">×</span></button><div id="detail-body"></div></dialog>
+<script>
+(function(){
+var wrap=document.getElementById('projects');
+var items=Array.prototype.slice.call(wrap.querySelectorAll('.project'));
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var dialog=document.getElementById('detail'),body=document.getElementById('detail-body');
+function openProject(p,push){
+ body.innerHTML='';body.appendChild(p.querySelector('.detail-tpl').content.cloneNode(true));
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ if(push!==false)history.pushState(null,'','#project-'+p.getAttribute('data-slug'));
+ body.querySelectorAll('[data-open]').forEach(function(link){
+  link.addEventListener('click',function(e){
+   e.preventDefault();
+   var target=wrap.querySelector('[data-slug="'+link.getAttribute('data-open')+'"]');
+   if(target)openProject(target);
+  });
+ });
+}
+items.forEach(function(p){
+ p.querySelector('.card').addEventListener('click',function(){openProject(p);});
+});
+function openFromHash(){
+ var m=location.hash.match(/^#project-([a-z0-9-]+)$/);
+ if(m){var t=wrap.querySelector('[data-slug="'+m[1]+'"]');if(t){openProject(t,false);return;}}
+ if(dialog.open&&typeof closeDialog==='function')closeDialog();
+}
+window.addEventListener('hashchange',openFromHash);
+openFromHash();
+dialog.addEventListener('close',function(){
+ if(/^#project-/.test(location.hash))history.pushState(null,'','#work');
+});
+var closing=false;
+function closeDialog(){
+ if(!dialog.open||closing)return;
+ if(reduced){dialog.close();return;}
+ closing=true;dialog.classList.add('closing');
+ setTimeout(function(){dialog.classList.remove('closing');closing=false;dialog.close();},200);
+}
+document.getElementById('close').addEventListener('click',closeDialog);
+dialog.addEventListener('click',function(e){if(dialog._suppressClick){dialog._suppressClick=false;return;}if(e.target===dialog)closeDialog();});
+dialog.addEventListener('cancel',function(e){e.preventDefault();closeDialog();});
+if(!reduced){
+ var drag=null;
+ dialog.addEventListener('pointerdown',function(e){
+  if(e.pointerType==='mouse'||dialog.scrollTop>0||closing)return;
+  if(e.target.closest('button,a'))return;
+  drag={id:e.pointerId,y0:e.clientY,y:e.clientY,t:performance.now(),v:0,active:false};
+ });
+ dialog.addEventListener('pointermove',function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var dy=e.clientY-drag.y0;
+  if(!drag.active){if(dy<8)return;drag.active=true;dialog.classList.remove('snapback');dialog.classList.add('dragging');}
+  var now=performance.now();
+  drag.v=(e.clientY-drag.y)/Math.max(now-drag.t,8);drag.y=e.clientY;drag.t=now;
+  var move=dy>0?dy:dy*0.2; /* rubber-band upward past the rest position */
+  dialog.style.transform='translateY('+move+'px)';
+  dialog.style.opacity=String(Math.max(0.55,1-Math.max(dy,0)/600));
+ });
+ function endDrag(cancelled){
+  if(!drag)return;var d=drag;drag=null;
+  if(!d.active)return;
+  dialog._suppressClick=true;
+  dialog.classList.remove('dragging');
+  var dy=d.y-d.y0;
+  var rested=performance.now()-d.t>50;
+  var v=cancelled||rested?0:d.v;
+  if(!cancelled&&v>=-0.2&&(dy>90||v>0.5)){
+   dialog.style.transition='transform .22s var(--ease-out),opacity .22s var(--ease-out)';
+   dialog.style.transform='translateY('+(Math.max(dy,0)+60)+'px)';dialog.style.opacity='0';
+   closing=true;
+   setTimeout(function(){dialog.style.cssText='';closing=false;dialog.close();},220);
+  }else{
+   dialog.classList.add('snapback');
+   dialog.style.transform='';dialog.style.opacity='';
+   setTimeout(function(){dialog.classList.remove('snapback');},340);
+  }
+ }
+ dialog.addEventListener('pointerup',function(){endDrag(false);});
+ dialog.addEventListener('pointercancel',function(){endDrag(true);});
+}
+var filterBtns=Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+function applyFilter(cat){items.forEach(function(p){
+ p.hidden=!(cat==='all'||p.getAttribute('data-category').split(' ').indexOf(cat)!==-1);});}
+filterBtns.forEach(function(b){b.addEventListener('click',function(){
+ filterBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+ var cat=b.getAttribute('data-filter');
+ if(reduced){applyFilter(cat);return;}
+ wrap.classList.add('switching');
+ clearTimeout(wrap._ft);
+ wrap._ft=setTimeout(function(){applyFilter(cat);
+  items.forEach(function(p){if(!p.hidden)p.classList.add('in');});
+  wrap.classList.remove('switching');},180);
+});});
+if(!reduced&&'IntersectionObserver' in window){
+ items.forEach(function(el){el.classList.add('reveal');});
+ var io=new IntersectionObserver(function(es){
+  es.filter(function(e){return e.isIntersecting;}).forEach(function(e,i){
+   e.target.style.transitionDelay=Math.min(i*50,150)+'ms';
+   e.target.classList.add('in');io.unobserve(e.target);});},
+  {threshold:.08,rootMargin:'0px 0px -40px 0px'});
+ items.forEach(function(el){io.observe(el);});
+}
+
+var viewBtns=Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+viewBtns.forEach(function(b){b.addEventListener('click',function(){
+ viewBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+ wrap.classList.toggle('list',b.getAttribute('data-view')==='list');
+ items.forEach(function(p){p.classList.add('in');});
+});});
+})();
+</script></body></html>
