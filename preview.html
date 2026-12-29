@@ -4,35 +4,35 @@
 <title>Euijeong Kim — Design Archive</title>
 <meta name="description" content="Euijeong Kim — multidisciplinary designer working with body, materials, textiles, objects and physical prototyping.">
 <style>
-*{box-sizing:border-box}:root{--bg:#151515;--ink:#E8E6E1;--mut:#9a978f;--line:#3a3a38;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}:root{--bg:#151515;--ink:#E8E6E1;--mut:#bcb8ae;--line:#3a3a38;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1680px;margin:0 auto;padding:0 clamp(14px,2.5vw,40px)}
 header{height:104px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);font-family:var(--mono);text-transform:uppercase}
-.name{font-size:15px;letter-spacing:.04em}.ident{color:var(--mut);font-size:11px;margin-top:6px;letter-spacing:.06em}
+.name{font-size:15px;letter-spacing:.04em}.ident{color:var(--mut);font-size:12px;margin-top:6px;letter-spacing:.06em}
 nav.main{display:flex;gap:clamp(18px,3vw,44px);font-size:12px;letter-spacing:.08em}nav.main a{padding:12px 0}nav.main a:hover{text-decoration:underline;text-underline-offset:4px}
-.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .controls button{background:none;border:0;color:var(--mut);font:inherit;text-transform:uppercase;cursor:pointer;padding:6px 10px 6px 0}
 .controls button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;padding:12px 0 80px}
 .span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
 .entry .imgwrap{display:block;overflow:hidden;background:#1e1e1e}
-.entry img{width:100%;height:54vh;min-height:340px;object-fit:cover;display:block;transition:opacity .2s,transform .25s}
-.entry.span12 img{height:72vh}
+.entry img{width:100%;height:58vh;min-height:340px;object-fit:contain;object-position:center;background:#1a1a1a;display:block;transition:opacity .2s,transform .25s}
+.entry.span12 img{height:80vh}
 .entry-link:hover img{opacity:.88;transform:scale(1.008)}
-.meta{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:12px;text-transform:uppercase;padding:10px 0 4px;border-top:1px solid var(--line);margin-top:10px}
-.cat,.tech{color:var(--mut)}.tech{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding-bottom:26px}
-body.list .grid{display:block}body.list .entry{border-bottom:1px solid var(--line)}body.list .entry img{height:120px;min-height:0;width:180px}body.list .entry-link{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;padding:12px 0}body.list .meta{border:0;margin:0}
-.project-page{padding:28px 0 90px}.p-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:12px}
+.meta{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:14px;line-height:1.45;text-transform:uppercase;padding:10px 0 4px;border-top:1px solid var(--line);margin-top:10px}
+.cat{font-size:12px}.cat,.tech{color:var(--mut)}.tech{display:block;font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.07em;text-transform:uppercase;padding-bottom:26px}
+body.list .grid{display:block}body.list .entry{border-bottom:1px solid var(--line)}body.list .entry img{height:140px;min-height:0;width:180px;object-fit:contain}body.list .entry-link{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center;padding:12px 0}body.list .meta{border:0;margin:0}
+.project-page{padding:28px 0 90px}.p-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:12px}
 .project-page h2{font-family:var(--mono);font-weight:400;font-size:clamp(26px,4.5vw,58px);letter-spacing:-.02em;text-transform:uppercase;margin:34px 0 8px;line-height:1.05}
-.tech.big{font-size:12px;padding-bottom:30px}
+.tech.big{font-size:12.5px;padding-bottom:30px}
 .d-heroes,.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
-figure{margin:0}figure img{width:100%;height:100%;object-fit:cover;display:block;background:#1e1e1e}
-.wide7{grid-column:span 7}.wide5{grid-column:span 5}.d-hero img{height:68vh}
-figcaption{font-family:var(--mono);font-size:10px;color:var(--mut);padding:6px 0 18px}
-.g img{height:52vh}.g.span12 img{height:78vh}
+figure{margin:0}figure img{width:100%;height:auto;object-fit:contain;display:block;background:#1a1a1a}
+.wide7{grid-column:span 7}.wide5{grid-column:span 5}.d-hero img{height:auto;max-height:84vh;object-fit:contain}
+figcaption{font-family:var(--mono);font-size:11.5px;color:var(--mut);padding:6px 0 18px}
+.g img{height:auto}.g.span12 img{height:auto}
 .d-text{display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,6vw,110px);padding:56px 0;border-bottom:1px solid var(--line);margin-bottom:40px}
-h3{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:0 0 16px}
+h3{font-family:var(--mono);font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:0 0 16px}
 .d-text p{font-size:17px;line-height:1.65;max-width:62ch;margin:0 0 18px}
 .d-text aside p.role{font-family:var(--mono);font-size:12px;line-height:1.9;text-transform:uppercase}
 .ext a{font-family:var(--mono);font-size:12px;text-decoration:underline;text-underline-offset:4px}
@@ -46,10 +46,10 @@ h3{font-family:var(--mono);font-size:11px;font-weight:400;text-transform:upperca
 footer{border-top:1px solid var(--line);padding:26px 0 50px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--mut)}
 footer a{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s}.reveal.in{opacity:1;transform:none}
-@media(max-width:760px){header{height:88px}.ident{display:none}.entry,.g,.wide7,.wide5{grid-column:span 12!important}.entry img{height:46vh;min-height:280px}.d-hero img{height:52vh}.g img{height:44vh}.d-text,.about{grid-template-columns:1fr}.meta{font-size:11px}body.list .entry-link{grid-template-columns:110px 1fr}body.list .entry img{width:110px}}
+@media(max-width:760px){header{height:auto;min-height:92px;padding:16px 0}.ident{display:block;font-size:10.5px;line-height:1.5;max-width:62vw}.entry,.g,.wide7,.wide5{grid-column:span 12!important}.entry img{height:auto;min-height:0}.d-hero img{height:auto}.g img{height:auto}.d-text,.about{grid-template-columns:1fr}.meta{font-size:13px}.tech{font-size:12px}body.list .entry-link{grid-template-columns:110px 1fr}body.list .entry img{width:110px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style></head><body><div class="wrap">
-<header><div><a class="name" href="#index">Euijeong Kim</a><div class="ident">Body / Materials / Textiles / Objects / Prototyping — Bay Area</div></div>
+<header><div><a class="name" href="#index">Euijeong Kim</a><div class="ident">Designer &amp; Maker / Softgoods · Textiles · Physical Prototyping</div></div>
 <nav class="main" aria-label="Main"><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main id="home">
 <div class="controls" id="index"><div role="group" aria-label="Filter">
