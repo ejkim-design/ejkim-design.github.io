@@ -88,6 +88,35 @@ body.list .meta{flex-direction:column;gap:5px}.list .cat{text-align:left}.list .
  .d-text{padding:24px 0;gap:16px}.d-text p{font-size:16px}.d-text aside p.role{font-size:12px}
  .videos{grid-template-columns:1fr;padding-top:18px}.gallery{gap:8px}.about{padding:36px 0}
 }
+
+/* Typography audit 2026-12-28: one mono system throughout.
+   Labels/metadata 12px ls .035em; reading text mono 14.5px/1.7;
+   list metadata 13px/1.75 uppercase; headings keep their scale. */
+body{font-family:var(--mono)}
+.d-text p{font-size:14.5px;line-height:1.7;margin:0 0 18px}
+.d-text p.ext{font-size:12px;letter-spacing:.035em;line-height:1.5;margin:22px 0 0}
+.about p{margin:0 0 34px}
+.about .mono{font-size:13px;line-height:1.75;letter-spacing:.01em}
+.about img{aspect-ratio:auto;height:auto;object-fit:contain}
+.cat{font-size:12px;letter-spacing:.035em}
+.tech{line-height:1.55}
+.tech.big{font-size:12px}
+figcaption{font-size:12px;letter-spacing:.035em;line-height:1.5}
+.p-head,.p-nav,.ext a{letter-spacing:.035em}
+nav.main{letter-spacing:.035em}.controls{letter-spacing:.035em}
+.meta{line-height:1.4;letter-spacing:.01em}
+footer{font-size:12px;letter-spacing:.035em;line-height:1.6}
+footer a[href^="mailto:"]{text-transform:none;letter-spacing:.01em}
+#photo-view,#photo-view::backdrop{background:var(--bg)}
+.photo-bar{letter-spacing:.035em;text-transform:uppercase}
+@media(max-width:760px){
+ .d-text p{font-size:14px}
+ .about p{font-size:14px;margin-bottom:28px}
+ .about .mono{font-size:12px}
+ .cat{font-size:11px}
+ .list .tech{font-size:11px}
+ footer{font-size:11px}
+}
 </style></head><body><div class="wrap">
 <header><div><a class="name" href="#index">Euijeong Kim</a><div class="ident">Designer &amp; Maker / Softgoods · Textiles · Physical Prototyping</div></div>
 <nav class="main" aria-label="Main"><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
